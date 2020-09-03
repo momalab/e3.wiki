@@ -2,9 +2,9 @@
 E3 supports multiple cryptographic operations that can be used within your secure program. On this page, three of these will be discussed along with short examples that demonstrate how each one can be used. 
 
 These operations include:
-* [Batching](https://github.com/momalab/e3test/wiki/implementing-special-operations-in-e3#batching)
-* [Bridging](https://github.com/momalab/e3test/wiki/implementing-special-operations-in-e3#bridging)
-* [Ciphertext-Plaintext Operations](https://github.com/momalab/e3test/wiki/implementing-special-operations-in-e3#ciphertext-plaintext-operations)
+* [Batching](https://github.com/momalab/e3/wiki/implementing-special-operations-in-e3#batching)
+* [Bridging](https://github.com/momalab/e3/wiki/implementing-special-operations-in-e3#bridging)
+* [Ciphertext-Plaintext Operations](https://github.com/momalab/e3/wiki/implementing-special-operations-in-e3#ciphertext-plaintext-operations)
 
 ## Batching
 In FHE, batching is the process of packing multiple plaintexts into one ciphertext. Therefore, if one homomorphic operation is performed on this ciphertext, it will simultaneously be performed on all of the plaintexts packed in the ciphertext. This instruction is called Single Instruction, Multiple Data (SIMD), as it allows parallel execution of an operation on multiple plaintexts.
@@ -15,7 +15,7 @@ To pack multiple plaintexts into a single ciphertext, the plaintexts must be con
 ```
 _5_7_9_1_2_4_Ea
 ```
-Packed ciphertexts are declared using the same secure types as regular integers (SecureInt, SecureUint...). Note that the number of slots available in a ciphertext is a very large number that is equal to the polynomial modulus degree (see [Configuration File](https://github.com/momalab/e3test/wiki/Using-E3-in-Your-Program#configuration-file)). Therefore, when a ciphertext is packed like the example above, not all the slots will be used. In E<sup>3</sup>, the rest of the empty slots in the ciphertext will be filled with the last value in the constant. In the example above, the value 4 will be repeated in the ciphertext until the end of the batching slots (e.g. 5, 7, 9, 1, 2, 4, 4, 4, 4, 4, 4, ...). If you wish to fill the empty slots with zeros, you can add 0 to the end of the constant like so:
+Packed ciphertexts are declared using the same secure types as regular integers (SecureInt, SecureUint...). Note that the number of slots available in a ciphertext is a very large number that is equal to the polynomial modulus degree (see [Configuration File](https://github.com/momalab/e3/wiki/Using-E3-in-Your-Program#configuration-file)). Therefore, when a ciphertext is packed like the example above, not all the slots will be used. In E<sup>3</sup>, the rest of the empty slots in the ciphertext will be filled with the last value in the constant. In the example above, the value 4 will be repeated in the ciphertext until the end of the batching slots (e.g. 5, 7, 9, 1, 2, 4, 4, 4, 4, 4, 4, ...). If you wish to fill the empty slots with zeros, you can add 0 to the end of the constant like so:
 ```
 _5_7_9_1_2_4_0_Ea
 ```

@@ -25,7 +25,7 @@ E<sup>3</sup> provides secure data types that can be used to declare encrypted v
 ```
 TypeName : CircuitType
 ```
-Where TypeName can be chosen by the user, and the circuit type can be `native`, `bridge`, `circuit`, or `ring`. These circuit types are explained in more detail in [Configuration File](https://github.com/momalab/e3test/wiki/Using-E3-in-Your-Program#configuration-file). To use the data types in the C++ file, the user must first include the "e3int.h" class which provides access to the secure data types. Then, the user can define the `SecureInt` type to be [user-defined name][regular datatype]. For example:
+Where TypeName can be chosen by the user, and the circuit type can be `native`, `bridge`, `circuit`, or `ring`. These circuit types are explained in more detail in [Configuration File](https://github.com/momalab/e3/wiki/Using-E3-in-Your-Program#configuration-file). To use the data types in the C++ file, the user must first include the "e3int.h" class which provides access to the secure data types. Then, the user can define the `SecureInt` type to be [user-defined name][regular datatype]. For example:
 ```cpp
 #include "e3int.h" 
 
@@ -84,9 +84,9 @@ The Type Names are the names you will use in your C++ source code to refer to th
 ### Secure Types
 There are four secure types available in E<sup>3</sup>: 
 * `native`: a weakly encrypted datatype often used for testing compilation without encryption. 
-* `circuit`: an integral type used for bit-level arithmetic  (See [Bridging](https://github.com/momalab/e3test/wiki/Introduction#bridging))
-* `ring`:  a modular type used for modular arithmetic (See [Bridging](https://github.com/momalab/e3test/wiki/Introduction#bridging))
-* `bridge`: used to enable conversion from `circuit` type to `ring` type so that some operations can be done using boolean circuits and still be incorporated with other arithmetic operations (See [Bridging](https://github.com/momalab/e3test/wiki/Introduction#bridging)) 
+* `circuit`: an integral type used for bit-level arithmetic  (See [Bridging](https://github.com/momalab/e3/wiki/Introduction#bridging))
+* `ring`:  a modular type used for modular arithmetic (See [Bridging](https://github.com/momalab/e3/wiki/Introduction#bridging))
+* `bridge`: used to enable conversion from `circuit` type to `ring` type so that some operations can be done using boolean circuits and still be incorporated with other arithmetic operations (See [Bridging](https://github.com/momalab/e3/wiki/Introduction#bridging)) 
 
  ### Secure Type Parameters
 Each secure type has certain encryption and security parameters that can be set or modified by the user. In addition to writing the parameters and their values in the body of the curly brackets, you can also declare them to be global variables by placing an `@` sign before them and setting their value outside the brackets. For example, to set the `circuitDB` as a global variable, you would write:
@@ -95,9 +95,9 @@ Each secure type has certain encryption and security parameters that can be set 
 ```
 The parameters available for each secure type are listed below :
 - _circuit_:
-  * **postfix**: The postfix used to identify and automatically encrypt unsigned constants (see [Using Postfixes to Encrypt Constants](https://github.com/momalab/e3test/wiki/Using-E3-in-Your-Program#using-postfixes-to-encrypt-constants))
-  * **postneg**: The postfix used to identify and automatically encrypt signed/negative constants (see [Using Postfixes to Encrypt Constants](https://github.com/momalab/e3test/wiki/Using-E3-in-Your-Program#using-postfixes-to-encrypt-constants))
-  * **encryption**: The encryption scheme to be used for this secure type (see [Encryption Schemes](https://github.com/momalab/e3test/wiki/Using-E3-in-Your-Program#encryption-schemes) below)
+  * **postfix**: The postfix used to identify and automatically encrypt unsigned constants (see [Using Postfixes to Encrypt Constants](https://github.com/momalab/e3/wiki/Using-E3-in-Your-Program#using-postfixes-to-encrypt-constants))
+  * **postneg**: The postfix used to identify and automatically encrypt signed/negative constants (see [Using Postfixes to Encrypt Constants](https://github.com/momalab/e3/wiki/Using-E3-in-Your-Program#using-postfixes-to-encrypt-constants))
+  * **encryption**: The encryption scheme to be used for this secure type (see [Encryption Schemes](https://github.com/momalab/e3/wiki/Using-E3-in-Your-Program#encryption-schemes) below)
   * **circuitdb**: This parameter indicates the version of the circuit to be used for bit-level arithmetic (for example, circuitDB = tfhe will use the circuits optimized for TFHE). If not indicated, it will try to use the circuits optimized for the chosen encryption scheme.
   * **sizes**: The bit-sizes to be included in the program for bit-level arithmetic. Bit-size 1 is always included, while the rest must be specified in this parameter (e.g. sizes=2-4,8 will include sizes 1,2,3,4,8).
   * **polymodulusdegree**: The degree of the polynomial modulus. It represents the degree of a power-of-two cyclotomic polynomial; therefore, it must be a positive power of 2. It determines the maximum number of coefficients that a ciphertext polynomial can have. Ciphertext size increases with the polynomial modulus degree, while performance decreases. Note that this parameter takes the exponent of 2 as a value, rather than the actual polynomial modulus degree (i.e. 15 rather than 2^15 or 32768).
@@ -121,7 +121,7 @@ The parameters available for each secure type are listed below :
   * **encryption**
 
 ### Encryption Libraries
-Each secure type supports certain FHE libraries. This depends on whether the FHE library supports arithmetic circuits, boolean circuits, or both. The encryption libraries supported by each secure type are listed below. These libraries should be used as the values of the "encryption" parameter for each secure type. See [Supported FHE Libraries](https://github.com/momalab/e3test/wiki/Introduction#supported-fhe-libraries) for more information about each library:
+Each secure type supports certain FHE libraries. This depends on whether the FHE library supports arithmetic circuits, boolean circuits, or both. The encryption libraries supported by each secure type are listed below. These libraries should be used as the values of the "encryption" parameter for each secure type. See [Supported FHE Libraries](https://github.com/momalab/e3/wiki/Introduction#supported-fhe-libraries) for more information about each library:
 - _bridge_:
   * **seal**: Currently, only SEAL is implemented with bridging
 - _circuit_:

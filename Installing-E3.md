@@ -1,11 +1,11 @@
 This section outlines how you can install and build E3 in a Windows or Linux/Ubuntu environment. The contents of this page include:
-* [E3 Dependencies](https://github.com/momalab/e3test/wiki/installing-e3#e3-dependencies)
-* [Setting Up E3 in Windows](https://github.com/momalab/e3test/wiki/installing-e3#setting-up-e3-in-windows)
-  * [Setting Up Environment Variables](https://github.com/momalab/e3test/wiki/installing-e3#setting-up-environment-variables)
-  * [Setting up Microsoft Compiler](https://github.com/momalab/e3test/wiki/installing-e3#setting-up-microsoft-compiler)
-  * [Setting up Cygwin](https://github.com/momalab/e3test/wiki/installing-e3#setting-up-cygwin)
-* [Building E3 (Linux and Windows)](https://github.com/momalab/e3test/wiki/Installing-E3#building-e3-linux-and-windows)
-* [Installing External Encryption Libraries](https://github.com/momalab/e3test/wiki/installing-e3#installing-external-encryption-libraries)
+* [E3 Dependencies](https://github.com/momalab/e3/wiki/installing-e3#e3-dependencies)
+* [Setting Up E3 in Windows](https://github.com/momalab/e3/wiki/installing-e3#setting-up-e3-in-windows)
+  * [Setting Up Environment Variables](https://github.com/momalab/e3/wiki/installing-e3#setting-up-environment-variables)
+  * [Setting up Microsoft Compiler](https://github.com/momalab/e3/wiki/installing-e3#setting-up-microsoft-compiler)
+  * [Setting up Cygwin](https://github.com/momalab/e3/wiki/installing-e3#setting-up-cygwin)
+* [Building E3 (Linux and Windows)](https://github.com/momalab/e3/wiki/Installing-E3#building-e3-linux-and-windows)
+* [Installing External Encryption Libraries](https://github.com/momalab/e3/wiki/installing-e3#installing-external-encryption-libraries)
 
 ## E3 Dependencies
 E3 requires the following tools to run:
@@ -25,9 +25,9 @@ Git can be installed easily on Windows, Linux, or Mac using the commands found i
 In order to start using E3 in Windows, the following dependencies discussed in this section must be installed first. Setting up the environment variables is the key to using E3 in Windows environment. E3 is supported in various command line tools (i.e. Command Prompt, Powershell, Cygwin). In this guide, we particularly explain how to install Cygwin but the other command line tools can also similarly be used for building E3. Additionally, you also need Microsoft compiler to build C/C++ programs.
 
 This installation guideline for Windows consists of three parts:
-* [Setting Up Environment Variables](https://github.com/momalab/e3test/wiki/installing-e3#setting-up-environment-variables)
-* [Setting up Microsoft Compiler](https://github.com/momalab/e3test/wiki/installing-e3#setting-up-microsoft-compiler)
-* [Setting up Cygwin](https://github.com/momalab/e3test/wiki/installing-e3#setting-up-cygwin)
+* [Setting Up Environment Variables](https://github.com/momalab/e3/wiki/installing-e3#setting-up-environment-variables)
+* [Setting up Microsoft Compiler](https://github.com/momalab/e3/wiki/installing-e3#setting-up-microsoft-compiler)
+* [Setting up Cygwin](https://github.com/momalab/e3/wiki/installing-e3#setting-up-cygwin)
 
 ### Setting Up Environment Variables
 Make sure you have downloaded and installed required tools: **git**, **make**, **bash**, and Microsoft compiler. After that, you can easily set up, edit, and add the environment variables:
