@@ -127,10 +127,6 @@ git clone https://github.com/momalab/e3.git
 cd e3/src
 make
 ```
-3.   Finally, to compile and run some test programs, run:
-```
-make check
-```
 
 
 ## Installing External Encryption Libraries
@@ -153,4 +149,4 @@ For instance, to install TFHE, you would run:
 ```
 make TFHE
 ```
-Once these libraries are installed, you can easily use them while make your program by adding the '[encryption library]=1' as a flag in your **make bob** or **make alice** command. 
+Once these libraries are installed, you can easily use them while make your program by adding the '[encryption library]=1' as a flag in your **make bob** or **make alice** command.

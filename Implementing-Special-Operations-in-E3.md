@@ -1,5 +1,5 @@
 
-E3 supports multiple cryptographic operations that can be used within your secure program. On this page, three of these will be discussed along with short examples that demonstrate how each one can be used. 
+E3 supports multiple cryptographic operations that can be used within your secure program. On this page, three of these will be discussed along with short examples that demonstrate how each one can be used.
 
 These operations include:
 * [Batching](https://github.com/momalab/e3/wiki/implementing-special-operations-in-e3#batching)
@@ -15,12 +15,12 @@ To pack multiple plaintexts into a single ciphertext, the plaintexts must be con
 ```
 _5_7_9_1_2_4_Ea
 ```
-Packed ciphertexts are declared using the same secure types as regular integers (SecureInt, SecureUint...). Note that the number of slots available in a ciphertext is a very large number that is equal to the polynomial modulus degree (see [Configuration File](https://github.com/momalab/e3/wiki/Using-E3-in-Your-Program#configuration-file)). Therefore, when a ciphertext is packed like the example above, not all the slots will be used. In E<sup>3</sup>, the rest of the empty slots in the ciphertext will be filled with the last value in the constant. In the example above, the value 4 will be repeated in the ciphertext until the end of the batching slots (e.g. 5, 7, 9, 1, 2, 4, 4, 4, 4, 4, 4, ...). If you wish to fill the empty slots with zeros, you can add 0 to the end of the constant like so:
+Packed ciphertexts are declared using the same secure types as regular integers (SecureInt, SecureUint...). Note that the number of slots available in a ciphertext is a very large number that is equal to the polynomial modulus degree (see [Configuration File](https://github.com/momalab/e3/wiki/Using-E3-in-Your-Program#configuration-file)). Therefore, when a ciphertext is packed like the example above, not all the slots will be used. In E3, the rest of the empty slots in the ciphertext will be filled with the last value in the constant. In the example above, the value 4 will be repeated in the ciphertext until the end of the batching slots (e.g. 5, 7, 9, 1, 2, 4, 4, 4, 4, 4, 4, ...). If you wish to fill the empty slots with zeros, you can add 0 to the end of the constant like so:
 ```
 _5_7_9_1_2_4_0_Ea
 ```
 ### Example
-Below is a fragment of a main.cpp file where batching is implemented using SEAL. 
+Below is a fragment of a main.cpp file where batching is implemented using SEAL.
 ```cpp
 using SecureMint = TypeMint;
 
@@ -32,7 +32,7 @@ int main()
     //Add 2 to each element in the vector
     for(size_t i = 0; i < a.size(); i++)
         a[i] += b;
-    
+
     //Print the vector
     for(size_t i = 0; i < a.size(); i++)
         cout << e3::decrypt(a[i]) << "\n";
@@ -51,7 +51,7 @@ TypeMint : ring
 	encoder = batch
 	polyModulusDegree = 15 # 2^15
 	plaintextModulus = 65537 # 2
-	
+
 }
 ```
 ## Bridging
@@ -59,7 +59,7 @@ The performance of encrypted computation is enhanced by our novel methodology, b
 
 Without bridging, if a program requires an unsupported operation in modular arithmetic (e.g. comparison), then the whole program must perform all computations using Bit-level arithmetic, severely degrading performance. Bridging allows the isolation of the computation requiring Bit-level arithmetic. For example, the expression _c+=(a<b)*a_ can use Bit-level arithmetic for the comparison only. The variables required by the comparison (a and b) must be of integral type. Nevertheless, the operands of multiplication can be implicitly cast to the modular type, allowing multiplication and addition to be executed in Modular arithmetic, resulting in a variable c of modular type.
 
-The example below demonstrates the code of the same Fibonacci program with Bridged arithmetic: only _input_ and counter _i_ are declared as integral type **SecureInt**, while the others are replaced with the **SecureMint** type. The statement _r += (i++ == input) * a_ does implicit conversion from SecureInt to SecureMint; therefore Bitlevel multiplication (which is expensive) is not executed. Instead the native multiplication of ciphertexts is only required. Comparison between _i_ and _input_ is the slowest operation in the program. Its result is one encrypted bit which can naturally be casted to **SecureMint**, since 0 and 1 is a subset of the plaintext range. Casting of an integral type (Bit-level) into modular (FHE native) is possible, but not the other way around. Such operation is a summation of the encrypted bits of the integral type. This fragment of code shows an example of how casting from **SecureInt** to **SecureMint** is achieved in E3. 
+The example below demonstrates the code of the same Fibonacci program with Bridged arithmetic: only _input_ and counter _i_ are declared as integral type **SecureInt**, while the others are replaced with the **SecureMint** type. The statement _r += (i++ == input) * a_ does implicit conversion from SecureInt to SecureMint; therefore Bitlevel multiplication (which is expensive) is not executed. Instead the native multiplication of ciphertexts is only required. Comparison between _i_ and _input_ is the slowest operation in the program. Its result is one encrypted bit which can naturally be casted to **SecureMint**, since 0 and 1 is a subset of the plaintext range. Casting of an integral type (Bit-level) into modular (FHE native) is possible, but not the other way around. Such operation is a summation of the encrypted bits of the integral type. This fragment of code shows an example of how casting from **SecureInt** to **SecureMint** is achieved in E3.
 ```cpp
 using SecureInt  = TypeUint<8>;
 using SecureMint = TypeMint;
@@ -72,13 +72,13 @@ SecureMint  a(0_Ea), b(1_Ea), r(0_Ea);
  while( max_iter-- ){
  r += (i++ == input) * a;
  std::swap(a,b);
- a += b; 16 } 
+ a += b; 16 }
 }
  std::cout << e3::decrypt(r) << ’\n’ ;
  }
 ```
 ## Ciphertext-Plaintext Operations
-E3 also supports protected ciphertext-plaintext operations. The plaintexts are simply declared normally as signed or unsigned integers and included in the program's operations with variables of secure type such as **SecureInt**. 
+E3 also supports protected ciphertext-plaintext operations. The plaintexts are simply declared normally as signed or unsigned integers and included in the program's operations with variables of secure type such as **SecureInt**.
 
 The example listed below demonstrates how ciphertext-plaintext multiplication can be implemented in E3. Instead of declaring variable _b_ as a secure type, _b_ can be declared as a regular unsigned integer of bit-size 8. Then, the variables _a_ and _b_ can be multiplied and their result stored in the protected variable _res_. Alternatively, the variable _a_ can be multiplied directly by the integer 5
 
