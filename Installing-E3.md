@@ -99,6 +99,7 @@ E3 supports the following external FHE libraries:
 |---------|---------|-------|-------|
 | TFHE    |  yes    | yes   |  no   |
 | SEAL    |  yes    | yes   |  no   |
+| PALISADE |  yes    | yes   |  no   |
 | FHEW    |  yes    | yes   |  no   |
 | HELIB   |  no     | no    |  no   |
 

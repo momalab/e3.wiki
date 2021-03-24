@@ -9,7 +9,7 @@ These operations include:
 ## Batching
 In FHE, batching is the process of packing multiple plaintexts into one ciphertext. Therefore, if one homomorphic operation is performed on this ciphertext, it will simultaneously be performed on all of the plaintexts packed in the ciphertext. This instruction is called Single Instruction, Multiple Data (SIMD), as it allows parallel execution of an operation on multiple plaintexts.
 
-In E3, only the SEAL library supports batching. Therefore, when using batching, it is important to use this library as the underlying encryption scheme. In the configuration file, you must also set the "encoder" parameter to be "batch". 
+In E3, only the SEAL and PALISADE library supports batching. Therefore, when using batching, it is important to use this library as the underlying encryption scheme. In the configuration file, you must also set the "encoder" parameter to be "batch". 
 
 To pack multiple plaintexts into a single ciphertext, the plaintexts must be connected by underscores and followed by the postfix after the last plaintext. For example:
 ```

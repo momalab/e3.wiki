@@ -58,7 +58,7 @@ E3 is designed to work in the following scenario: The end user (Alice) employs E
 
 
 ### Supported FHE Libraries
-E3 implements four external FHE libraries: TFHE, FHEW, HElib, and SEAL. FHEW and HElib are only supported in Linux. The user can decide which library to use and specify their choice in the configuration file. Different libraries can be used simultaneously, and the same source code can be used for any library - users only need to slightly modify the configuration file.
+E3 implements four external FHE libraries: TFHE, FHEW, HElib, PALISADE and SEAL. FHEW and HElib are only supported in Linux. The user can decide which library to use and specify their choice in the configuration file. Different libraries can be used simultaneously, and the same source code can be used for any library - users only need to slightly modify the configuration file.
 
 **TFHE** implements a variant of the GSW scheme and supports evaluation of any Boolean circuit on encrypted values. Unrestricted circuit sizes are possible by incorporating *bootstrapping* in the evaluation of eachgate; gate-by-gate bootstrapping reduces the noise of FHE ciphertexts after each operation and allows applying an arbitrary function *after the data are already encrypted*.
 
@@ -67,6 +67,8 @@ E3 implements four external FHE libraries: TFHE, FHEW, HElib, and SEAL. FHEW and
 **HElib** implements a ring-LWE variant of the BGV scheme (second generation FHE) with the GHS optimizations. It provides bootstrapping operations to reduce ciphertext noise. HElib is used to compose higher-level functions on multi-bit inputs as *circuits* (specifically, we implement multi-bit adders and multipliers) and to evaluate integer addition and multiplication, directly using multi-inputs as coefficients of *polynomials*. It supports modular arithmetic.
 
 **SEAL** implements two different homomorphic encryption schemes: the BFV scheme and the CKKS scheme. The BFV scheme allows modular arithmetic to be performed on encrypted integers, and the CKKS scheme allows addition and multiplication on encrypted real or complex numbers, but yields only approximate results. SEAL supports batching (packing multiple plaintexts into one ciphertext) in both the BFV and CKKS schemes. It does not use bootstrapping.
+
+**PALISADE** implements two different homomorphic encryption schemes: the BFV scheme and the CKKS scheme. The BFV scheme allows modular arithmetic to be performed on encrypted integers, and the CKKS scheme allows addition and multiplication on encrypted real or complex numbers, but yields only approximate results. SEAL supports batching (packing multiple plaintexts into one ciphertext) in both the BFV and CKKS schemes. It does not use bootstrapping.
 
 **NOTE**: FHEW has internal error (sic) forbidding binary operations on the same bits:
 ```
