@@ -68,7 +68,7 @@ E3 implements four external FHE libraries: TFHE, FHEW, HElib, PALISADE and SEAL.
 
 **SEAL** implements two different homomorphic encryption schemes: the BFV scheme and the CKKS scheme. The BFV scheme allows modular arithmetic to be performed on encrypted integers, and the CKKS scheme allows addition and multiplication on encrypted real or complex numbers, but yields only approximate results. SEAL supports batching (packing multiple plaintexts into one ciphertext) in both the BFV and CKKS schemes. It does not use bootstrapping.
 
-**PALISADE** implements two different homomorphic encryption schemes: the BFV scheme and the CKKS scheme. The BFV scheme allows modular arithmetic to be performed on encrypted integers, and the CKKS scheme allows addition and multiplication on encrypted real or complex numbers, but yields only approximate results. SEAL supports batching (packing multiple plaintexts into one ciphertext) in both the BFV and CKKS schemes. It does not use bootstrapping.
+**PALISADE** implements different homomorphic schemes, but in E3 (as of May 2021) only BFV/CKKS are supported. 
 
 **NOTE**: FHEW has internal error (sic) forbidding binary operations on the same bits:
 ```
